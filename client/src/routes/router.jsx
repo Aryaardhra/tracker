@@ -7,9 +7,9 @@ import EquipmentList from "../pages/EquipmentList";
 import Home from "../pages/Home";
 import ListItems from "../pages/ListItems";
 import Login from "../pages/Login";
+import ProtectedRoute from "./ProtectedRoute";
 
 const router = createBrowserRouter([
-
   { path: "/login", element: <Login /> },
 
   {
@@ -20,9 +20,14 @@ const router = createBrowserRouter([
         element: <Layout />,
         children: [
           { index: true, path: "/", element: <ListItems /> },
-          { path: "add-equipment", element: <AddEquipment /> },
-          { path: "edit/:id", element: <EditEqipment />},
-          { path: "equipment-list", element: <EquipmentList /> },
+          {
+            element: <ProtectedRoute />,
+            children: [
+              { path: "add-equipment", element: <AddEquipment /> },
+              { path: "edit/:id", element: <EditEqipment /> },
+              { path: "equipment-list", element: <EquipmentList /> },
+            ],
+          },
         ],
       },
     ],

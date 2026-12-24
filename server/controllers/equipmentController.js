@@ -225,7 +225,7 @@ export const deleteEquipment = async(req, res, next) => {
 
         if (expectedVersion === null) return;
 
-        const equipment = await equipmentModel.findByIdAndDelete({
+        const equipment = await equipmentModel.findOneAndDelete({
             _id:id,
             __v:expectedVersion
         });

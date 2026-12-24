@@ -1,15 +1,12 @@
-import { useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import { MdLibraryAdd } from "react-icons/md";
 import { IoMdList } from "react-icons/io";
 
 const Layout = () => {
-  const [user, setUser] = useState(true);
-
   const sidebarLinks = [
-     {
+    {
       name: "List Items",
-      path: "/list-items",
+      path: "/",
       icon: <IoMdList className="text-gray-800" />,
     },
     {
@@ -26,23 +23,6 @@ const Layout = () => {
 
   return (
     <>
-      <div className="flex items-center justify-between px-4 md:px-8 border-b border-gray-300 py-3 bg-white">
-        <Link to="/">
-          <img
-            className="cursor-pointer w-34 md:w-38"
-            src="logo"
-            alt="logo"
-          />
-        </Link>
-        <div className="flex items-center gap-5 text-gray-700">
-          <p>Hi! user</p>
-          <button
-            className="border rounded-full text-sm px-4 py-1"
-          >
-            Logout
-          </button>
-        </div>
-      </div>
       <div className="flex">
         <div className="md:w-64 w-16 border-r h-[95vh] text-base border-gray-300 pt-4 flex flex-col transition-all duration-300">
           {sidebarLinks.map((item) => (
