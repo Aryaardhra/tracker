@@ -1,3 +1,4 @@
+import logo from "../assets/logo.svg";
 
 const AuthLayout = ({ title, subtitle, children }) => {
   return (
@@ -5,9 +6,9 @@ const AuthLayout = ({ title, subtitle, children }) => {
       
 
       <div className="absolute flex flex-col mt-8 z-20">
-        <img src="lo" alt="eqp" className="h-8" />
+        <img src={logo} alt="eqp" className="h-8 " />
 
-        <p className="text-sm text-indigo-950">Porem ipsum dolor sit amet</p>
+        <p className="text-2xl mt-4 text-indigo-950 font-bold">Equipment Tracker System</p>
       </div>
 
       <div className="relative z-20 flex items-center justify-center h-screen">

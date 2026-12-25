@@ -1,5 +1,6 @@
 import { useAuthContext } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
+import logo from "../assets/logo.svg";
 
 const Navbar = () => {
   const { user, logout } = useAuthContext();
@@ -12,7 +13,7 @@ const Navbar = () => {
   return (
     <div className="flex items-center justify-between px-4 md:px-8 border-b border-gray-300 py-3 bg-white">
       <Link to="/">
-        <img className="cursor-pointer w-34 md:w-38" src="logo" alt="logo" />
+        <img className="cursor-pointer rounded-xl w-6 md:w-8" src={logo} alt="logo" />
       </Link>
       <div className="flex items-center gap-5 text-gray-700">
         {!user ? (

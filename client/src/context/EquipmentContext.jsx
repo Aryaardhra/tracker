@@ -1,10 +1,18 @@
 import { createContext, useContext, useState, useEffect } from "react";
-import { createEquipment, deleteEquipmentById, getAllEquipment, getEquipmentById, updateEquipmentById } from "../api/equipmentApi";
+import {
+  createEquipment,
+  deleteEquipmentById,
+  getAllEquipment,
+  getEquipmentById,
+  updateEquipmentById,
+} from "../api/equipmentApi";
 import toast from "react-hot-toast";
+import { useSocketContext } from "./SocketContext";
 
 const EquipmentContext = createContext(null);
 
 export const EquipmentProvider = ({ children }) => {
+  const { socket } = useSocketContext();
   const [equipment, setEquipment] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -82,6 +90,59 @@ export const EquipmentProvider = ({ children }) => {
       throw error;
     }
   };
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleEquCreat = (newEquipment) => {
+        console.log("Received equipment:created", newEquipment);
+      setEquipment((prev) => {
+        const exists = prev.some((item) => item._id === newEquipment._id);
+
+        if (exists) return prev;
+
+        return [newEquipment, ...prev];
+      });
+    };
+
+    const handleEquUpdate = (updatedEquipment) => {
+         console.log("Received equipment:updated", updatedEquipment);
+      setEquipment((prev) =>{
+        return prev.map((item) =>{
+            if(item._id === updatedEquipment._id){
+                return updatedEquipment;
+            }
+            return item;
+        });
+    })
+}
+    const handleEquDelete = ({ _id }) => {
+         console.log("Received equipment:deleted", _id);
+      setEquipment((prev) => prev.filter((item) => item._id !== _id));
+    };
+    socket.on("equipment:created", handleEquCreat);
+    socket.on("equipment:updated", handleEquUpdate);
+    socket.on("equipment:deleted", handleEquDelete);
+
+    return () => {
+      socket.off("equipment:created", handleEquCreat);
+      socket.off("equipment:updated", handleEquUpdate);
+      socket.off("equipment:deleted", handleEquDelete);
+    };
+  }, [socket]);
+
+  useEffect(()=>{
+    if(!socket) return;
+
+    const reconnect = () => {
+        console.log("socket reconnected.");
+        fetchEquipment();
+    }
+    socket.on("connect", reconnect);
+    return()=>{
+        socket.off("connect", reconnect)
+    }
+  },[socket])
 
   return (
     <EquipmentContext.Provider
