@@ -5,10 +5,7 @@ import {
   logoutUser,
   registerUser,
 } from "../api/authApi";
-import { createContext } from "react";
-import { useState } from "react";
-import { useEffect } from "react";
-import { useContext } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
 

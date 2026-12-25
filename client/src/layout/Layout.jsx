@@ -10,7 +10,7 @@ const Layout = () => {
       icon: <IoMdList className="text-gray-800" />,
     },
     {
-      name: "Add Qeuipment",
+      name: "Add Equipment",
       path: "/add-equipment",
       icon: <MdLibraryAdd className="text-gray-800" />,
     },
