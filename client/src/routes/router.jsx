@@ -24,7 +24,7 @@ const router = createBrowserRouter([
             element: <ProtectedRoute />,
             children: [
               { path: "add-equipment", element: <AddEquipment /> },
-              { path: "edit/:id", element: <EditEqipment /> },
+              { path: "equipment/:id", element: <EditEqipment /> },
               { path: "equipment-list", element: <EquipmentList /> },
             ],
           },
