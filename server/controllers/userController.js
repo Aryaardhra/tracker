@@ -1,5 +1,8 @@
 import userModel from "../models/userModel.js";
-import { validateLogin, validateRegistration } from "../utils/authValidation.js";
+import {
+  validateLogin,
+  validateRegistration,
+} from "../utils/authValidation.js";
 import { generateAccessToken } from "../utils/generateToken.js";
 import logger from "../utils/logger.js";
 import bcrypt from "bcryptjs";
@@ -54,7 +57,7 @@ export const registerUser = async (req, res, next) => {
     });
   } catch (error) {
     logger.error(`Register Error: ${error.message}`);
-    next(error)
+    next(error);
   }
 };
 
@@ -93,7 +96,7 @@ export const login = async (req, res, next) => {
     }
 
     const accessToken = generateAccessToken(user);
- 
+
     res.cookie("accessToken", accessToken, {
       ...cookieOptions,
       maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -112,7 +115,7 @@ export const login = async (req, res, next) => {
     });
   } catch (error) {
     logger.error(`Login Error : ${error.message}`);
-    next(error)
+    next(error);
   }
 };
 
@@ -129,7 +132,7 @@ export const getAllUsers = async (req, res, next) => {
     });
   } catch (error) {
     logger.error(`GetAllUsers Error: ${error.message}`);
-    next(error)
+    next(error);
   }
 };
 
@@ -154,16 +157,13 @@ export const getUserData = async (req, res, next) => {
     });
   } catch (error) {
     logger.error(`Get all users Error: ${error.message}`);
-    next(error)
+    next(error);
   }
 };
 
-export const logout = async (req, res) => {
+export const logout = async (req, res, next) => {
   try {
-    res.clearCookie("accessToken", {
-      ...cookieOptions,
-      maxAge: 3 * 24 * 60 * 60 * 1000,
-    });
+    res.clearCookie("accessToken", cookieOptions);
 
     logger.info(`Logout successful: ${req.user.email}`);
 
@@ -173,5 +173,6 @@ export const logout = async (req, res) => {
     });
   } catch (error) {
     logger.error(`Logout Error: ${error.message}`);
+    next(error);
   }
 };
